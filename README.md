@@ -35,7 +35,7 @@ tests/run.js       跑分脚本
 
 ## 运行
 
-用微信开发者工具打开项目根目录即可，`app.json` 已配好四个页面。改完引擎后可以在 Node 里跑 `tests/run.js` 做回归。
+用微信开发者工具打开项目根目录即可，`app.json` 已配好四个页面。打开前先在 `project.config.json` 里填上你自己的小程序 AppID（仓库里留空，避免把账号标识公开）。改完引擎后可以在 Node 里跑 `tests/run.js` 做回归。
 
 ## 边界
 

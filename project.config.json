@@ -2,7 +2,7 @@
   "description": "心动雷达 · 聊天记录好感度分析",
   "miniprogramRoot": "./",
   "compileType": "miniprogram",
-  "appid": "wxe789f549d024eb6c",
+  "appid": "",
   "projectname": "heart-radar",
   "setting": {
     "urlCheck": false,
