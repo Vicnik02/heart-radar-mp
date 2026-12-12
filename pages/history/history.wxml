@@ -1,0 +1,46 @@
+<view class="page history-page">
+
+  <view class="lead">
+    <view class="h2">最近的测算</view>
+    <view class="sub">记录只存在这台手机上，最多保留 20 条。</view>
+  </view>
+
+  <view class="empty" wx:if="{{list.length === 0}}">
+    <view class="empty-mark">◍</view>
+    <view class="empty-title">还没有记录</view>
+    <view class="sub">测一段聊天，结论会自动存在这里。</view>
+    <view class="btn-primary empty-btn" hover-class="tap" bindtap="goInput">去测一段</view>
+  </view>
+
+  <view wx:else>
+    <view
+      class="item"
+      wx:for="{{list}}"
+      wx:key="id"
+      hover-class="tap"
+      data-id="{{item.id}}"
+      data-index="{{index}}"
+      bindtap="openItem"
+      bindlongpress="askDelete"
+    >
+      <view class="badge lv-{{item.level}}">
+        <text class="badge-num">{{item.score}}</text>
+      </view>
+      <view class="item-body">
+        <view class="item-top">
+          <text class="item-name">{{item.name}}</text>
+          <text class="item-tier">{{item.tierLabel}}</text>
+        </view>
+        <view class="item-sub">{{item.relation ? item.relation + ' · ' : ''}}{{item.timeText}}</view>
+      </view>
+      <text class="item-arrow">›</text>
+    </view>
+
+    <view class="foot">
+      <view class="btn-ghost" hover-class="tap" bindtap="askClear">清空全部记录</view>
+      <view class="foot-note">长按单条记录可以删除它</view>
+    </view>
+  </view>
+
+  <view class="bottom-hold"></view>
+</view>

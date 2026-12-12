@@ -1,0 +1,148 @@
+<view class="page input-page">
+
+  <view class="lead">
+    <view class="h2">这段对话，是谁的？</view>
+    <view class="sub">填上对方在聊天里的昵称，识别会更准；不填也能跑，只是会少算「主动性」。</view>
+  </view>
+
+  <view class="card">
+    <view class="field">
+      <view class="field-label">对方称呼</view>
+      <input
+        class="field-input"
+        model:value="{{targetName}}"
+        bindinput="onName"
+        placeholder="例如：林小满（聊天里显示的名字）"
+        placeholder-class="ph"
+        maxlength="24"
+        confirm-type="done"
+      />
+    </view>
+
+    <view class="hr"></view>
+
+    <picker mode="selector" range="{{relations}}" value="{{relationIndex}}" bindchange="onRelation">
+      <view class="field field-inline">
+        <view class="field-label">你们的关系</view>
+        <view class="picker-value">
+          <text class="{{relation ? 'pv-text' : 'ph'}}">{{relation || '选择一项（可跳过）'}}</text>
+          <text class="arrow">›</text>
+        </view>
+      </view>
+    </picker>
+  </view>
+
+  <view class="card chat-card">
+    <view class="chat-head">
+      <view class="section-title">聊天记录</view>
+      <text class="counter">{{charCount}} 字</text>
+    </view>
+
+    <view class="insight" wx:if="{{insp.ok}}">
+      <view class="insight-line">
+        <text class="insight-strong">{{insp.total}} 条消息</text>
+        <text class="insight-dot" wx:if="{{insp.span}}">·</text>
+        <text class="insight-sub" wx:if="{{insp.span}}">{{insp.span}}</text>
+        <text class="insight-dot" wx:if="{{insp.hasDate}}">·</text>
+        <text class="insight-sub" wx:if="{{insp.hasDate}}">含时间</text>
+      </view>
+
+      <view class="insight-pick" wx:if="{{insp.pickable}}">
+        <text class="insight-label">谁是 TA</text>
+        <view class="chips">
+          <view
+            wx:for="{{insp.names}}"
+            wx:key="*this"
+            class="chip {{item === targetName ? 'chip-on' : ''}}"
+            data-name="{{item}}"
+            bindtap="pickTarget"
+          >{{item}}</view>
+        </view>
+      </view>
+
+      <view class="insight-split" wx:if="{{insp.mode === 'thread'}}">
+        TA {{insp.taCount}} 条 · 你 {{insp.meCount}} 条
+      </view>
+      <view class="insight-warn" wx:if="{{insp.mode === 'flat'}}">没看出「谁说的」，只能按整体语气估。</view>
+      <view class="insight-warn" wx:if="{{insp.mode === 'single'}}">只识别到一方发言，主动性和投入度算不出来。</view>
+    </view>
+
+    <textarea
+      class="chat-area"
+      model:value="{{raw}}"
+      bindinput="onRaw"
+      placeholder="把和 TA 的聊天记录粘贴进来。建议 30 条以上，包含双方的来回。"
+      placeholder-class="ph"
+      maxlength="-1"
+      show-confirm-bar="{{false}}"
+      cursor-spacing="60"
+      disable-default-padding="{{true}}"
+    />
+
+    <view class="toolbar">
+      <view class="tool tool-main" hover-class="tap" bindtap="pasteFromClipboard">
+        <text class="tool-ico">⧉</text>
+        <text>粘贴</text>
+      </view>
+      <view class="tool" hover-class="tap" bindtap="chooseChatFile">
+        <text class="tool-ico">⇪</text>
+        <text>选文件</text>
+      </view>
+      <view class="tool" hover-class="tap" bindtap="loadSample">
+        <text class="tool-ico">✦</text>
+        <text>看示例</text>
+      </view>
+      <view class="tool" hover-class="tap" bindtap="clearAll">
+        <text class="tool-ico">⌫</text>
+        <text>清空</text>
+      </view>
+    </view>
+
+    <view class="merge-tip" wx:if="{{mergeTip}}">{{mergeTip}}</view>
+  </view>
+
+  <view class="card hint-card">
+    <view class="hint-row">
+      <text class="hint-idx">01</text>
+      <text class="hint-text">微信里长按消息 →「多选」→「复制」。一次粘不完就多粘几次：重复的行会自动去掉，更早的段落会自动插到前面。</text>
+    </view>
+    <view class="hint-row">
+      <text class="hint-idx">02</text>
+      <text class="hint-text">截图也能用：相册里长按图片选「提取文字」（iPhone 直接点图片里的文字），复制后回来粘贴。</text>
+    </view>
+    <view class="hint-row">
+      <text class="hint-idx">03</text>
+      <text class="hint-text">电脑上更好处理：复制到记事本存成 .txt，用微信发到「文件传输助手」，再点上方「选文件」直接从聊天里挑。</text>
+    </view>
+    <view class="hint-row">
+      <text class="hint-idx">04</text>
+      <text class="hint-text">带上「昵称 + 时间」的排版最理想，能额外算出回复节奏和深夜聊天。「[图片]」「[表情]」和系统提示会自动忽略。</text>
+    </view>
+    <view class="hint-row">
+      <text class="hint-idx">05</text>
+      <text class="hint-text">内容只在本机内存里计算，不上传、不保存。请只分析你有权处理的对话。</text>
+    </view>
+  </view>
+
+  <view class="cta-hold"></view>
+
+  <view class="cta">
+    <view class="btn-primary {{canAnalyze ? '' : 'dim'}}" hover-class="tap" bindtap="start">开始分析</view>
+  </view>
+
+  <view class="mask" wx:if="{{analyzing}}">
+    <view class="mask-card">
+      <view class="scan">
+        <view class="scan-ring"></view>
+        <view class="scan-sweep"></view>
+        <view class="scan-dot"></view>
+      </view>
+      <view class="mask-title">{{stepText}}</view>
+      <view class="progress">
+        <view class="progress-bar" style="width: {{progress}}%"></view>
+      </view>
+      <view class="tiny">全程本机运算，内容不会离开这台手机</view>
+    </view>
+  </view>
+
+</view>

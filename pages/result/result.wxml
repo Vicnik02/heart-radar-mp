@@ -1,0 +1,133 @@
+<scroll-view class="page result-page" scroll-y="{{true}}">
+
+  <!-- 分数主卡 -->
+  <view class="hero-card">
+    <view class="hero-head">
+      <view class="hero-who">
+        <text class="hero-label">对 TA 的好感度推测</text>
+        <text class="hero-name">{{displayName}}</text>
+      </view>
+      <view class="conf">置信度 {{r.confidence}}%</view>
+    </view>
+
+    <view class="ring-wrap">
+      <view class="score-ring" style="{{ringStyle}}">
+        <view class="score-ring-hole"></view>
+      </view>
+      <view class="ring-center">
+        <view class="score-num">{{r.total}}</view>
+        <view class="score-unit">/ 100</view>
+      </view>
+    </view>
+
+    <view class="tier-chip" style="color: {{r.tier.color}}; border-color: {{r.tier.color}}22; background: {{r.tier.color}}12">{{r.tier.label}}</view>
+    <view class="tier-desc">{{r.tier.desc}}</view>
+
+    <view class="hero-mode" wx:if="{{modeNote}}">{{modeNote}}</view>
+  </view>
+
+  <!-- 数据速览 -->
+  <view class="card">
+    <view class="section-title">这段对话长什么样</view>
+    <view class="stats">
+      <view class="stat">
+        <view class="stat-num">{{r.overview.total}}</view>
+        <view class="stat-label">总消息</view>
+      </view>
+      <view class="stat">
+        <view class="stat-num">{{r.overview.taShareText}}</view>
+        <view class="stat-label">TA 说的占比</view>
+      </view>
+      <view class="stat">
+        <view class="stat-num">{{r.overview.taAvgLen}}<text class="stat-unit">字</text></view>
+        <view class="stat-label">TA 平均长度</view>
+      </view>
+      <view class="stat">
+        <view class="stat-num">{{r.overview.nightCount}}</view>
+        <view class="stat-label">深夜消息</view>
+      </view>
+    </view>
+    <view class="meta-line">
+      <text wx:if="{{r.mode === 'thread'}}">你 {{r.overview.meCount}} 条 · TA {{r.overview.taCount}} 条</text>
+      <text wx:else>共 {{r.overview.total}} 个片段</text>
+      <text wx:if="{{r.overview.span}}"> · 跨度 {{r.overview.span}}</text>
+      <text wx:if="{{r.overview.sessions > 1}}"> · {{r.overview.sessions}} 段会话</text>
+    </view>
+  </view>
+
+  <!-- 六维 -->
+  <view class="card">
+    <view class="section-title">六个维度</view>
+    <view class="dim" wx:for="{{dimsVm}}" wx:key="key">
+      <view class="dim-head">
+        <text class="dim-name">{{item.name}}</text>
+        <text class="dim-score {{item.tone}}">{{item.available ? item.score : '—'}}</text>
+      </view>
+      <view class="dim-track">
+        <view class="dim-fill {{item.tone}}" style="width: {{item.width}}%"></view>
+      </view>
+      <view class="dim-na" wx:if="{{!item.available}}">未识别出双方昵称，此维度暂不计入</view>
+    </view>
+  </view>
+
+  <!-- 信号 -->
+  <view class="card">
+    <view class="section-title">TA 释放的信号</view>
+
+    <view class="sig" wx:for="{{r.positive}}" wx:key="title">
+      <view class="sig-top">
+        <view class="sig-dot pos"></view>
+        <text class="sig-title">{{item.title}}</text>
+      </view>
+      <view class="sig-quote" wx:if="{{item.quote}}">「{{item.quote}}」</view>
+      <view class="sig-note">{{item.note}}</view>
+    </view>
+
+    <view class="sig-sep" wx:if="{{r.negative.length > 0}}"></view>
+
+    <view class="sig" wx:for="{{r.negative}}" wx:key="title">
+      <view class="sig-top">
+        <view class="sig-dot neg"></view>
+        <text class="sig-title">{{item.title}}</text>
+      </view>
+      <view class="sig-quote" wx:if="{{item.quote}}">「{{item.quote}}」</view>
+      <view class="sig-note">{{item.note}}</view>
+    </view>
+  </view>
+
+  <!-- 建议 -->
+  <view class="card">
+    <view class="section-title">接下来这么做</view>
+    <view class="adv" wx:for="{{r.advice}}" wx:key="title">
+      <view class="adv-idx">{{index + 1}}</view>
+      <view class="adv-body">
+        <view class="adv-title">{{item.title}}</view>
+        <view class="adv-detail">{{item.detail}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 话术 -->
+  <view class="card">
+    <view class="section-title">可以直接用的话术</view>
+    <view class="tip" wx:for="{{r.tips}}" wx:key="*this">
+      <view class="tip-text">{{item}}</view>
+      <view class="tip-copy" hover-class="tap" data-text="{{item}}" bindtap="copyTip">复制</view>
+    </view>
+  </view>
+
+  <!-- 免责 -->
+  <view class="disclaimer">
+    以上结论由语言特征推算得出，属于倾向性推测，不能替代对方的真实表达。样本越完整越准；任何结论都不应被用来替对方做决定。
+  </view>
+
+  <view class="actions">
+    <view class="btn-ghost act" hover-class="tap" bindtap="goHistory">历史记录</view>
+    <view class="btn-primary act" hover-class="tap" bindtap="again">再测一段</view>
+  </view>
+
+  <view class="swap" wx:if="{{canSwap}}" bindtap="swapView">两个人搞反了？切换视角</view>
+  <view class="saved-hint">结果已存到本机历史，仅这台手机可见</view>
+
+  <view class="bottom-hold"></view>
+</scroll-view>

@@ -1,0 +1,46 @@
+<view class="page home">
+
+  <view class="brand">
+    <view class="brand-line"></view>
+    <text class="brand-text">HEART RADAR</text>
+    <view class="brand-line"></view>
+  </view>
+
+  <view class="radar-wrap">
+    <view class="radar">
+      <view class="ring ring-1"></view>
+      <view class="ring ring-2"></view>
+      <view class="ring ring-3"></view>
+      <view class="sweep"></view>
+      <view class="blip blip-1"></view>
+      <view class="blip blip-2"></view>
+      <view class="blip blip-3"></view>
+      <view class="core">
+        <text class="core-heart">♥</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="title-block">
+    <view class="h1">心动雷达</view>
+    <view class="tagline">把聊天记录交给算法，<text class="rose">读出言外之意</text></view>
+    <view class="sub">好感度 · 主动性 · 暧昧信号 · 下一步该怎么说</view>
+  </view>
+
+  <view class="chips">
+    <view class="chip">本地运算</view>
+    <view class="chip">内容不上传</view>
+    <view class="chip">即时出结果</view>
+  </view>
+
+  <view class="spacer"></view>
+
+  <view class="btn-primary" hover-class="tap" bindtap="goInput">开始测算</view>
+
+  <view class="foot-links">
+    <text class="foot-link" bindtap="goHistory">历史记录</text>
+    <text class="foot-dot">·</text>
+    <text class="foot-link" bindtap="showPrivacy">隐私说明</text>
+  </view>
+
+</view>

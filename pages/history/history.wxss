@@ -1,0 +1,147 @@
+.history-page {
+  padding-top: 16rpx;
+}
+
+.lead {
+  padding: 8rpx 8rpx 26rpx;
+}
+
+.lead .h2 {
+  margin-bottom: 8rpx;
+}
+
+/* ---------- 空态 ---------- */
+.empty {
+  margin-top: 120rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.empty-mark {
+  font-size: 90rpx;
+  color: #ffc2cd;
+  line-height: 1;
+}
+
+.empty-title {
+  margin: 22rpx 0 8rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.empty-btn {
+  margin-top: 40rpx;
+  width: 340rpx;
+}
+
+/* ---------- 列表 ---------- */
+.item {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border-radius: 28rpx;
+  padding: 24rpx 26rpx;
+  box-shadow: 0 8rpx 26rpx rgba(233, 108, 128, 0.08);
+}
+
+.item + .item {
+  margin-top: 18rpx;
+}
+
+.badge {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 20rpx rgba(240, 68, 106, 0.2);
+}
+
+.lv-0 {
+  background: linear-gradient(135deg, #e8405f, #ff7a6b);
+}
+
+.lv-1 {
+  background: linear-gradient(135deg, #f2566f, #ff9478);
+}
+
+.lv-2 {
+  background: linear-gradient(135deg, #f4713f, #ffab6b);
+}
+
+.lv-3 {
+  background: linear-gradient(135deg, #d9924a, #f0bd7a);
+}
+
+.lv-4 {
+  background: linear-gradient(135deg, #9c8b8b, #c0b1b1);
+}
+
+.lv-5 {
+  background: linear-gradient(135deg, #8b7f7f, #b0a4a4);
+}
+
+.badge-num {
+  color: #ffffff;
+  font-size: 36rpx;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.item-body {
+  flex: 1;
+  margin-left: 22rpx;
+  overflow: hidden;
+}
+
+.item-top {
+  display: flex;
+  align-items: center;
+}
+
+.item-name {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #2a1f20;
+  max-width: 300rpx;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.item-tier {
+  margin-left: 14rpx;
+  font-size: 21rpx;
+  color: #e0566f;
+  background: rgba(255, 107, 128, 0.1);
+  border-radius: 999rpx;
+  padding: 4rpx 14rpx;
+  flex: none;
+}
+
+.item-sub {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #a39090;
+}
+
+.item-arrow {
+  color: #d6c2c2;
+  font-size: 36rpx;
+  margin-left: 10rpx;
+}
+
+/* ---------- 底部 ---------- */
+.foot {
+  margin-top: 44rpx;
+}
+
+.foot-note {
+  margin-top: 18rpx;
+  text-align: center;
+  font-size: 21rpx;
+  color: #bdaaab;
+}
